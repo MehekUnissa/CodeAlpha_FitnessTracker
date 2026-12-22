@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FitTrack - Your personal fitness and wellness dashboard. Track workouts, monitor progress, and build healthier habits.">
+
+    <title>FitTrack | Your Wellness Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="brand-symbol">F</i>
+                </div>
+                <span>fittrack<span class="brand-dot">.</span></span>
+            </div>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#activity" class="nav-link">
+                    <span class="nav-icon">＋</span>
+                    <span>Activity Log</span>
+                </a>
+
+                <a href="#history" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Workout History</span>
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="#goals" class="nav-link">
+                    <span class="nav-icon">◎</span>
+                    <span>My Goals</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-label sidebar-bottom-label">PERSONAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#water" class="nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span>Water Intake</span>
+                </a>
+
+                <a href="#profile" class="nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span>Profile & Settings</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-profile">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        F
+                    </div>
+
+                    <div class="profile-info">
+                        <strong id="profileNameDisplay">Fitness Member</strong>
+                        <span>Personal Account</span>
+                    </div>
+
+                    <span class="profile-menu-icon">···</span>
+
+                </div>
+
+                <p class="sidebar-footer">
+                    Small steps. Stronger you.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- MOBILE HEADER -->
+
+            <header class="mobile-header">
+
+                <div class="brand">
+                    <div class="brand-icon">F</div>
+                    <span>fittrack<span class="brand-dot">.</span></span>
+                </div>
+
+                <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="dashboard-section" id="dashboard">
+
+                <div class="topbar">
+
+                    <div>
+                        <p class="topbar-date" id="currentDate">YOUR FITNESS OVERVIEW</p>
+                        <h1>Good day, <span id="dashboardName">there</span>.</h1>
+                        <p class="topbar-subtitle">
+                            Every step counts. Keep moving towards a healthier you.
+                        </p>
+                    </div>
+
+                    <div class="topbar-actions">
+
+                        <div class="today-badge">
+                            <span class="status-dot"></span>
+                            Today's Overview
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DAILY STATISTICS -->
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">YOUR DAILY ACTIVITY</p>
+                        <h2>Today's progress</h2>
+                    </div>
+
+                    <span class="section-date" id="dashboardDate"></span>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <!-- STEPS CARD -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <div class="stat-icon steps-icon">↗</div>
+                            <span class="stat-category">MOVEMENT</span>
+                        </div>
+
+                        <h3>Steps</h3>
+
+                        <div class="stat-value-row">
+                            <strong id="stepsValue">0</strong>
+                            <span id="stepsGoalLabel">/ 10,000</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill steps-fill" id="stepsProgress"></div>
+                        </div>
+
+                        <div class="progress-info">
+                            <span id="stepsPercent">0%</span>
+                            <span>Daily goal</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- CALORIES CARD -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <div class="stat-icon calories-icon">♨</div>
+                            <span class="stat-category">ENERGY</span>
+                        </div>
+
+                        <h3>Calories burned</h3>
+
+                        <div class="stat-value-row">
+                            <strong id="caloriesValue">0</strong>
+                            <span id="caloriesGoalLabel">/ 500 kcal</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill calories-fill" id="caloriesProgress"></div>
+                        </div>
+
+                        <div class="progress-info">
+                            <span id="caloriesPercent">0%</span>
+                            <span>Daily goal</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- WORKOUT MINUTES CARD -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <div class="stat-icon minutes-icon">◷</div>
+                            <span class="stat-category">CONSISTENCY</span>
+                        </div>
+
+                        <h3>Workout time</h3>
+
+                        <div class="stat-value-row">
+                            <strong id="minutesValue">0</strong>
+                            <span id="minutesGoalLabel">/ 60 min</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill minutes-fill" id="minutesProgress"></div>
+                        </div>
+
+                        <div class="progress-info">
+                            <span id="minutesPercent">0%</span>
+                            <span>Daily goal</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- WATER CARD -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <div class="stat-icon water-icon">♧</div>
+                            <span class="stat-category">HYDRATION</span>
+                        </div>
+
+                        <h3>Water intake</h3>
+
+                        <div class="stat-value-row">
+                            <strong id="waterValue">0</strong>
+                            <span id="waterGoalValue">/ 2000 ml</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill water-fill" id="waterProgress"></div>
+                        </div>
+
+                        <div class="progress-info">
+                            <span id="waterPercent">0%</span>
+                            <span>Daily goal</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- WEEKLY OVERVIEW -->
+
+                <div class="content-grid">
+
+                    <article class="content-card weekly-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <p class="section-eyebrow">ACTIVITY OVERVIEW</p>
+                                <h2>Weekly activity</h2>
+                            </div>
+
+                            <span class="chart-period-label">LAST 7 DAYS</span>
+
+                        </div>
+
+                        <div class="weekly-summary">
+
+                            <div>
+                                <span class="summary-label">Total steps</span>
+                                <strong id="weeklySteps">0</strong>
+                            </div>
+
+                            <div>
+                                <span class="summary-label">Daily average</span>
+                                <strong id="weeklyAverage">0</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="weekly-chart" id="weeklyChart">
+                            <!-- Weekly chart will be generated using JavaScript -->
+                        </div>
+
+                    </article>
+
+
+                    <!-- QUICK SUMMARY -->
+
+                    <article class="content-card summary-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <p class="section-eyebrow">YOUR ROUTINE</p>
+                                <h2>Daily snapshot</h2>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">✓</div>
+                            <div>
+                                <strong id="activityTodayCount">0 activities</strong>
+                                <span>Activities completed today</span>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">◷</div>
+                            <div>
+                                <strong id="snapshotMinutes">0 min</strong>
+                                <span>Total workout duration</span>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">↗</div>
+                            <div>
+                                <strong id="snapshotSteps">0 steps</strong>
+                                <span>Movement recorded today</span>
+                            </div>
+                        </div>
+
+                        <a href="#activity" class="text-link">
+                            Log an activity →
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= WATER TRACKER ================= -->
+
+            <section class="page-section" id="water">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">STAY HYDRATED</p>
+                        <h2>Water intake</h2>
+                        <p class="section-description">
+                            Keep your body refreshed throughout the day.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card water-tracker-card">
+
+                    <div class="water-tracker-main">
+
+                        <div class="water-visual">
+                            <div class="water-glass">
+                                <div class="water-glass-fill" id="waterGlassFill"></div>
+                                <span class="water-glass-amount" id="waterGlassAmount">0 ml</span>
+                            </div>
+                        </div>
+
+                        <div class="water-details">
+
+                            <p class="section-eyebrow">DAILY HYDRATION</p>
+
+                            <h3>Make hydration a habit.</h3>
+
+                            <div class="water-total">
+                                <strong id="waterTrackerValue">0 ml</strong>
+                                <span>of <span id="waterTrackerGoal">2000 ml</span></span>
+                            </div>
+
+                            <div class="progress-track water-large-progress">
+                                <div class="progress-fill water-fill" id="waterTrackerProgress"></div>
+                            </div>
+
+                            <p class="water-message" id="waterMessage">
+                                Start tracking your water intake today.
+                            </p>
+
+                            <div class="water-controls">
+
+                                <button type="button" class="secondary-button" id="waterRemoveButton">
+                                    − 250 ml
+                                </button>
+
+                                <button type="button" class="primary-button" id="waterAddButton">
+                                    + Add 250 ml
+                                </button>
+
+                                <button type="button" class="icon-button" id="waterResetButton" aria-label="Reset water intake">
+                                    ↺
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ACTIVITY LOG ================= -->
+
+            <section class="page-section" id="activity">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">RECORD YOUR MOVEMENT</p>
+                        <h2>Log an activity</h2>
+                        <p class="section-description">
+                            Add your workouts and keep track of your progress.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card activity-form-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3 id="activityFormTitle">Add a new activity</h3>
+                            <p>Enter your workout details below.</p>
+                        </div>
+                    </div>
+
+
+                    <form id="activityForm">
+
+                        <input type="hidden" id="editingActivityId" value="">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+
+                                <label for="activityName">Activity name</label>
+
+                                <input
+                                    type="text"
+                                    id="activityName"
+                                    placeholder="e.g. Morning walk"
+                                    maxlength="50"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="activityType">Exercise type</label>
+
+                                <select id="activityType" required>
+
+                                    <option value="">Select activity</option>
+                                    <option value="Walking">Walking</option>
+                                    <option value="Running">Running</option>
+                                    <option value="Cycling">Cycling</option>
+                                    <option value="Gym">Gym</option>
+                                    <option value="Yoga">Yoga</option>
+                                    <option value="Swimming">Swimming</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Other">Other</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="activityDate">Activity date</label>
+
+                                <input type="date" id="activityDate" required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="activitySteps">Steps completed</label>
+
+                                <input
+                                    type="number"
+                                    id="activitySteps"
+                                    placeholder="e.g. 3000"
+                                    min="0"
+                                    max="100000"
+                                    value="0"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="activityCalories">Calories burned (kcal)</label>
+
+                                <input
+                                    type="number"
+                                    id="activityCalories"
+                                    placeholder="e.g. 150"
+                                    min="0"
+                                    max="10000"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="activityMinutes">Workout duration (minutes)</label>
+
+                                <input
+                                    type="number"
+                                    id="activityMinutes"
+                                    placeholder="e.g. 30"
+                                    min="1"
+                                    max="1440"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+
+
+                        <div class="form-actions">
+
+                            <button type="button" class="secondary-button" id="cancelEditButton" hidden>
+                                Cancel editing
+                            </button>
+
+                            <button type="submit" class="primary-button" id="activitySubmitButton">
+                                + Save activity
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= WORKOUT HISTORY ================= -->
+
+            <section class="page-section" id="history">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR FITNESS JOURNEY</p>
+                        <h2>Workout history</h2>
+                        <p class="section-description">
+                            Explore your past activities and stay consistent.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-grid history-grid">
+
+                    <!-- CALENDAR -->
+
+                    <article class="content-card calendar-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <p class="section-eyebrow">ACTIVITY CALENDAR</p>
+                                <h3>Your monthly overview</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="calendar-navigation">
+
+                            <button type="button" class="icon-button" id="calendarPrevButton" aria-label="Previous month">
+                                ←
+                            </button>
+
+                            <strong id="calendarMonthLabel">Month Year</strong>
+
+                            <button type="button" class="icon-button" id="calendarNextButton" aria-label="Next month">
+                                →
+                            </button>
+
+                        </div>
+
+
+                        <div class="calendar-weekdays">
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+
+
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar dates will be generated using JavaScript -->
+                        </div>
+
+
+                        <div class="calendar-legend">
+                            <span class="legend-dot activity-day"></span>
+                            <span>Activity recorded</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- SELECTED DAY -->
+
+                    <article class="content-card selected-day-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <p class="section-eyebrow">DAILY RECORD</p>
+                                <h3 id="calendarSelectedDate">Select a date</h3>
+                            </div>
+                        </div>
+
+
+                        <div class="selected-day-summary">
+
+                            <div>
+                                <span>Activities</span>
+                                <strong id="selectedDayActivities">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Calories</span>
+                                <strong id="selectedDayCalories">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Duration</span>
+                                <strong id="selectedDayMinutes">0 min</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="selected-day-list" id="selectedDayList">
+                            <p class="empty-state">Select a date to view your activities.</p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- RECENT ACTIVITY LIST -->
+
+                <article class="content-card activity-history-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <p class="section-eyebrow">YOUR RECORDS</p>
+                            <h3>All activities</h3>
+                        </div>
+
+                        <span class="activity-count" id="activityCount">0 activities</span>
+
+                    </div>
+
+
+                    <div class="activity-list" id="activityList">
+
+                        <div class="empty-state">
+                            <div class="empty-state-icon">＋</div>
+                            <h3>No activities yet</h3>
+                            <p>Your completed workouts will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            <section class="page-section" id="analytics">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">UNDERSTAND YOUR PROGRESS</p>
+                        <h2>Fitness analytics</h2>
+                        <p class="section-description">
+                            See how your activity changes over time.
+                        </p>
+                    </div>
+
+                    <div class="analytics-filter">
+
+                        <label for="analyticsPeriod">Time period</label>
+
+                        <select id="analyticsPeriod">
+                            <option value="weekly">Last 7 days</option>
+                            <option value="monthly">Last 30 days</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYTICS SUMMARY -->
+
+                <div class="analytics-summary-grid">
+
+                    <article class="analytics-stat-card">
+                        <span>Total steps</span>
+                        <strong id="analyticsSteps">0</strong>
+                        <small>Selected period</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <span>Calories burned</span>
+                        <strong id="analyticsCalories">0</strong>
+                        <small>Selected period</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <span>Workout time</span>
+                        <strong id="analyticsMinutes">0 min</strong>
+                        <small>Selected period</small>
+                    </article>
+
+                    <article class="analytics-stat-card">
+                        <span>Activities</span>
+                        <strong id="analyticsActivities">0</strong>
+                        <small>Selected period</small>
+                    </article>
+
+                </div>
+
+
+                <!-- CHARTS -->
+
+                <div class="analytics-chart-grid">
+
+                    <article class="content-card chart-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <p class="section-eyebrow">MOVEMENT</p>
+                                <h3>Steps trend</h3>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="stepsChart"></canvas>
+                        </div>
+
+                    </article>
+
+
+                    <article class="content-card chart-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <p class="section-eyebrow">ENERGY</p>
+                                <h3>Calories burned</h3>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="caloriesChart"></canvas>
+                        </div>
+
+                    </article>
+
+
+                    <article class="content-card chart-card full-chart-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <p class="section-eyebrow">YOUR ROUTINE</p>
+                                <h3>Workout breakdown</h3>
+                            </div>
+                        </div>
+
+                        <div class="chart-container workout-chart-container">
+                            <canvas id="workoutChart"></canvas>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CUSTOM GOALS ================= -->
+
+            <section class="page-section" id="goals">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">BUILD BETTER HABITS</p>
+                        <h2>Your fitness goals</h2>
+                        <p class="section-description">
+                            Set realistic targets and work towards them every day.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card goals-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Customize your daily targets</h3>
+                            <p>Adjust these goals according to your fitness routine.</p>
+                        </div>
+                    </div>
+
+
+                    <form id="goalsForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="stepsGoalInput">Daily step goal</label>
+
+                                <div class="input-with-unit">
+                                    <input
+                                        type="number"
+                                        id="stepsGoalInput"
+                                        min="1"
+                                        max="100000"
+                                        value="10000"
+                                        required
+                                    >
+                                    <span>steps</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="caloriesGoalInput">Daily calorie goal</label>
+
+                                <div class="input-with-unit">
+                                    <input
+                                        type="number"
+                                        id="caloriesGoalInput"
+                                        min="1"
+                                        max="10000"
+                                        value="500"
+                                        required
+                                    >
+                                    <span>kcal</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="minutesGoalInput">Daily workout goal</label>
+
+                                <div class="input-with-unit">
+                                    <input
+                                        type="number"
+                                        id="minutesGoalInput"
+                                        min="1"
+                                        max="1440"
+                                        value="60"
+                                        required
+                                    >
+                                    <span>minutes</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="waterGoalInput">Daily water goal</label>
+
+                                <div class="input-with-unit">
+                                    <input
+                                        type="number"
+                                        id="waterGoalInput"
+                                        min="1"
+                                        max="10000"
+                                        step="250"
+                                        value="2000"
+                                        required
+                                    >
+                                    <span>ml</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-feedback" id="goalFeedback" aria-live="polite"></div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="primary-button">
+                                Save my goals
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- GOAL PROGRESS -->
+
+                <div class="content-card goal-progress-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <p class="section-eyebrow">TODAY'S PERFORMANCE</p>
+                            <h3>Goal progress</h3>
+                        </div>
+                    </div>
+
+
+                    <div class="goal-progress-list">
+
+                        <div class="goal-progress-item">
+                            <div class="goal-progress-heading">
+                                <span>Steps</span>
+                                <strong id="goalStepsText">0 / 10,000</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill steps-fill" id="goalStepsProgress"></div>
+                            </div>
+                        </div>
+
+
+                        <div class="goal-progress-item">
+                            <div class="goal-progress-heading">
+                                <span>Calories</span>
+                                <strong id="goalCaloriesText">0 / 500 kcal</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill calories-fill" id="goalCaloriesProgress"></div>
+                            </div>
+                        </div>
+
+
+                        <div class="goal-progress-item">
+                            <div class="goal-progress-heading">
+                                <span>Workout minutes</span>
+                                <strong id="goalMinutesText">0 / 60 min</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill minutes-fill" id="goalMinutesProgress"></div>
+                            </div>
+                        </div>
+
+
+                        <div class="goal-progress-item">
+                            <div class="goal-progress-heading">
+                                <span>Water intake</span>
+                                <strong id="goalWaterText">0 / 2000 ml</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill water-fill" id="goalWaterProgress"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PROFILE & SETTINGS ================= -->
+
+            <section class="page-section" id="profile">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR PERSONAL SPACE</p>
+                        <h2>Profile & settings</h2>
+                        <p class="section-description">
+                            Manage your personal information and preferences.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div class="large-profile-avatar" id="largeProfileAvatar">
+                            F
+                        </div>
+
+                        <div>
+                            <h3 id="profileCardName">Fitness Member</h3>
+                            <p>Your personal FitTrack account</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="form-group">
+
+                            <label for="profileNameInput">Your name</label>
+
+                            <input
+                                type="text"
+                                id="profileNameInput"
+                                placeholder="Enter your name"
+                                maxlength="40"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-feedback" id="profileFeedback" aria-live="polite"></div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="primary-button">
+                                Save profile
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- DATA SETTINGS -->
+
+                <div class="content-card settings-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <p class="section-eyebrow">YOUR INFORMATION</p>
+                            <h3>Data & privacy</h3>
+                            <p>Your fitness records are stored locally in this browser.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="settings-row">
+
+                        <div>
+                            <strong>Local data storage</strong>
+                            <p>Your records remain saved in your browser.</p>
+                        </div>
+
+                        <span class="storage-status">
+                            <span class="status-dot"></span>
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <div class="settings-row">
+
+                        <div>
+                            <strong>Reset application data</strong>
+                            <p>Clear your saved activities, goals and profile.</p>
+                        </div>
+
+                        <button type="button" class="danger-button" id="resetDataButton">
+                            Reset data
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+                    fittrack<span class="brand-dot">.</span>
+                </div>
+
+                <p>Built for progress, not perfection.</p>
+
+                <span>© 2026 FitTrack. All rights reserved.</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
